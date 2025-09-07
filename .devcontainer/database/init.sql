@@ -1,0 +1,4 @@
+CREATE TABLE sample(
+    id VARCHAR(10) PRIMARY KEY,
+    info VARCHAR(50)
+)

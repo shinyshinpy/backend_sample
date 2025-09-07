@@ -3,9 +3,16 @@
 {
 	"name": "Python 3",
 
-	"image": "mcr.microsoft.com/devcontainers/python:1-3.12-bullseye",
+	"dockerComposeFile": "./docker-compose.yml",
+	"service": "app",
+	"workspaceFolder": "/app",
 	"features": {
-		"ghcr.io/devcontainers-extra/features/mysql-homebrew:1": { }
+		"ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
+			"moby": false
+		}
+	},
+	"containerEnv": {
+		"COMPOSE_FILE": ".devcontainer/docker-compose.yml"
 	},
 	"customizations": {
 		"vscode": {
@@ -13,7 +20,8 @@
 				"ms-python.python",
 				"VisualStudioExptTeam.vscodeintellicode",
 				"mhutchie.git-graph",
-				"ms-python.black-formatter"
+				"ms-python.black-formatter",
+				"ms-azuretools.vscode-docker"
 			]
 		}
 	},
